@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>網格首頁</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #fafafa;
+            --black: #111;
+            --white: #fff;
+            --gray: #888;
+            --accent: #2563eb;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--black);
+            line-height: 1.6;
+        }
+        
+        header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(250,250,250,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+        
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        
+        .menu {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .menu-btn {
+            width: 32px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        
+        .menu-btn span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--black);
+            transition: all 0.3s;
+        }
+        
+        .hero {
+            padding: 4rem 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -3px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .hero p {
+            max-width: 400px;
+            color: var(--gray);
+            font-size: 1rem;
+        }
+        
+        .year {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1px;
+            background: #eee;
+            max-width: 1600px;
+            margin: 2rem auto;
+            border: 1px solid #eee;
+        }
+        
+        .grid-item {
+            background: var(--white);
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .grid-item:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .grid-item:hover p {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .grid-item:hover .num {
+            color: rgba(255,255,255,0.3);
+        }
+        
+        .item-1 { grid-column: span 7; min-height: 300px; }
+        .item-2 { grid-column: span 5; min-height: 300px; }
+        .item-3 { grid-column: span 4; min-height: 200px; }
+        .item-4 { grid-column: span 4; min-height: 200px; }
+        .item-5 { grid-column: span 4; min-height: 200px; }
+        .item-6 { grid-column: span 6; min-height: 250px; }
+        .item-7 { grid-column: span 6; min-height: 250px; }
+        
+        .grid-item .num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+        
+        .grid-item h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .grid-item p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        footer {
+            padding: 3rem 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        footer p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .links a {
+            color: var(--black);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 900px) {
+            .item-1, .item-2, .item-3, .item-4, .item-5, .item-6, .item-7 {
+                grid-column: span 12;
+            }
+            .hero-meta { flex-direction: column; gap: 1rem; align-items: flex-start; }
+            footer { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">GRID</div>
+        <div class="menu">
+            <div class="menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <h1>Think<br>Different</h1>
+        <div class="hero-meta">
+            <p>我們相信好的設計能改變世界。每一個專案，都是一次突破常規的機會。</p>
+            <span class="year">Est. 2020</span>
+        </div>
+    </section>
+    
+    <section class="grid">
+        <div class="grid-item item-1">
+            <span class="num">01</span>
+            <h3>策略規劃</h3>
+            <p>從品牌定位到市場策略，我們幫助您找到最正確的方向。</p>
+        </div>
+        <div class="grid-item item-2">
+            <span class="num">02</span>
+            <h3>創意設計</h3>
+            <p>突破框架的設計思維，打造令人驚艷的視覺體驗。</p>
+        </div>
+        <div class="grid-item item-3">
+            <span class="num">03</span>
+            <h3>開發</h3>
+            <p>技術與創意的完美結合。</p>
+        </div>
+        <div class="grid-item item-4">
+            <span class="num">04</span>
+            <h3>品牌</h3>
+            <p>建立獨特的品牌識別系統。</p>
+        </div>
+        <div class="grid-item item-5">
+            <span class="num">05</span>
+            <h3>顧問</h3>
+            <p>專業建議助您做出最佳決策。</p>
+        </div>
+        <div class="grid-item item-6">
+            <span class="num">06</span>
+            <h3>年度合作</h3>
+            <p>持續陪伴，長期夥伴關係。</p>
+        </div>
+        <div class="grid-item item-7">
+            <span class="num">07</span>
+            <h3>實驗項目</h3>
+            <p>探索未知，勇於嘗試新可能。</p>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2026 GRID Studio</p>
+        <div class="links">
+            <a href="#">Work</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+</body>
+</html>
